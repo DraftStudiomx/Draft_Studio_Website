@@ -5,21 +5,43 @@ import { Resend } from "resend";
 export const dynamic = "force-dynamic";
 
 // Destination email — where Draft Studio receives leads
-const TO_EMAIL   = "hola@draftstudio.mx";
+const TO_EMAIL   = "hey@draftstudio.mx";
 // From address — must match a verified domain in Resend
 const FROM_EMAIL = "noreply@draftstudio.mx";
 
+/** Escape user input before inserting it into email HTML. */
+function esc(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(req: NextRequest) {
+  if (!process.env.RESEND_API_KEY) {
+    console.error("[contact/route] RESEND_API_KEY is not set");
+    return NextResponse.json(
+      { error: "Failed to send email. Please try again." },
+      { status: 500 }
+    );
+  }
   const resend = new Resend(process.env.RESEND_API_KEY);
   try {
     const body = await req.json();
-    const { name, email, company, need, project } = body as {
+    const raw = body as {
       name:     string;
       email:    string;
       company?: string;
       need?:    string;
       project:  string;
     };
+    const name    = esc(raw.name ?? "");
+    const email   = (raw.email ?? "").trim();
+    const company = raw.company ? esc(raw.company) : "";
+    const need    = raw.need ? esc(raw.need) : "";
+    const project = esc(raw.project ?? "");
 
     // Basic validation
     if (!name?.trim() || !email?.trim() || !project?.trim()) {
@@ -37,8 +59,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Send notification to Draft Studio
-    await resend.emails.send({
+    // Send notification to Draft Studio.
+    // Resend returns { error } instead of throwing, so check it explicitly.
+    const notify = await resend.emails.send({
       from:    `Draft Studio Contact <${FROM_EMAIL}>`,
       to:      TO_EMAIL,
       replyTo: email,
@@ -68,8 +91,16 @@ export async function POST(req: NextRequest) {
       `,
     });
 
-    // Send confirmation to the lead
-    await resend.emails.send({
+    if (notify.error) {
+      console.error("[contact/route] Resend notification error:", notify.error);
+      return NextResponse.json(
+        { error: "Failed to send email. Please try again." },
+        { status: 500 }
+      );
+    }
+
+    // Send confirmation to the lead (a failure here should not lose the lead)
+    const confirm = await resend.emails.send({
       from:    `Draft Studio <${FROM_EMAIL}>`,
       to:      email,
       subject: "We received your message — Draft Studio",
@@ -99,6 +130,10 @@ export async function POST(req: NextRequest) {
         </div>
       `,
     });
+
+    if (confirm.error) {
+      console.error("[contact/route] Resend confirmation error:", confirm.error);
+    }
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err) {

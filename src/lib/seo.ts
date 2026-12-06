@@ -8,12 +8,20 @@ const BASE_URL = "https://draftstudio.mx";
 export const SEO = {
   baseUrl:        BASE_URL,
   siteName:       "Draft Studio",
-  twitterHandle:  "@draftstudio_mx",
-  defaultOgImage: "/og-image.jpg",
-  email:          "hola@draftstudio.mx",
+  defaultOgImage: "/opengraph-image",
+  email:          "hey@draftstudio.mx",
+  telephone:      "+52 442 485 0730",
   addressCountry: "MX",
-  addressLocality:"México",
+  addressRegion:  "Guanajuato",
+  addressLocality:"León",
 };
+
+/** Official social profiles — single source for footer, contact page and JSON-LD. */
+export const SOCIAL_LINKS = [
+  { label: "Instagram", href: "https://www.instagram.com/draftstudiomx" },
+  { label: "Facebook",  href: "https://www.facebook.com/profile.php?id=61590311957516" },
+  { label: "WhatsApp",  href: "https://wa.me/524424850730" },
+] as const;
 
 // ─── Per-page copy ───────────────────────────────────────────────────────────
 
@@ -155,18 +163,19 @@ export function organizationSchema() {
           width:   96,
           height:  96,
         },
-        image:   `${BASE_URL}/og-image.jpg`,
-        email:   SEO.email,
+        image:     `${BASE_URL}/opengraph-image`,
+        email:     SEO.email,
+        telephone: SEO.telephone,
         address: {
           "@type":          "PostalAddress",
           addressLocality:  SEO.addressLocality,
+          addressRegion:    SEO.addressRegion,
           addressCountry:   SEO.addressCountry,
         },
         description: "Precision web design & development studio based in Mexico.",
-        sameAs: [
-          // social links go here once accounts are active
-        ],
-        hasMap:         `https://maps.google.com/?q=México`,
+        sameAs: SOCIAL_LINKS
+          .filter((s) => s.label !== "WhatsApp")
+          .map((s) => s.href),
         priceRange:     "$$",
       },
       {

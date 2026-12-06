@@ -45,8 +45,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card:        "summary_large_image",
-    site:        "@draftstudio_mx",
-    creator:     "@draftstudio_mx",
     title:       "Draft Studio — Precision Web Studio",
     description: "Precision web design & development for established brands. Based in Mexico, working globally.",
     images:      ["https://draftstudio.mx/opengraph-image"],

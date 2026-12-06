@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
 import Footer from "@/components/layout/Footer";
+import { SOCIAL_LINKS } from "@/lib/seo";
 
 type Locale = "es" | "en";
 
@@ -172,12 +173,7 @@ export default function ContactPage() {
 
             {/* Social */}
             <div style={{ marginTop: "clamp(30px,4.5vh,44px)", display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap" }}>
-              {[
-                { label: "Instagram", href: "https://instagram.com/draftstudio.mx" },
-                { label: "LinkedIn",  href: "https://linkedin.com/company/draftstudio" },
-                { label: "Facebook",  href: "https://facebook.com/draftstudio" },
-                { label: "WhatsApp",  href: "https://wa.me/524424850730" },
-              ].map((s, i, arr) => (
+              {SOCIAL_LINKS.map((s, i, arr) => (
                 <span key={s.label} style={{ display: "inline-flex", alignItems: "center", gap: "18px" }}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="c-social-link" style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: ".06em", textTransform: "uppercase", color: "var(--ds-ink)", textDecoration: "none", position: "relative", paddingBottom: "3px" }}>{s.label}</a>
                   {i < arr.length - 1 && <span style={{ width: "3px", height: "3px", borderRadius: "50%", background: "var(--ds-graph-300)", flexShrink: 0 }} />}

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { SOCIAL_LINKS } from "@/lib/seo";
 
 export default function Footer() {
   const t        = useTranslations("footer");
@@ -81,10 +82,9 @@ export default function Footer() {
           <div className="footer__coltitle">{t("connect")}</div>
           <Link href="/contact" className="footer__cta">{t("start")}</Link>
           <nav className="footer__nav">
-            <a href="https://instagram.com/draftstudio.mx" className="footer__link" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://linkedin.com/company/draftstudio" className="footer__link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://facebook.com/draftstudio" className="footer__link" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a href="https://wa.me/524424850730" className="footer__link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            {SOCIAL_LINKS.map((s) => (
+              <a key={s.label} href={s.href} className="footer__link" target="_blank" rel="noopener noreferrer">{s.label}</a>
+            ))}
           </nav>
         </div>
       </div>

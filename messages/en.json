@@ -80,7 +80,7 @@
     "errorEmail": "Email is required.",
     "errorEmailInvalid": "Enter a valid email.",
     "errorProject": "Tell us a bit about your project.",
-    "errorServer": "Something went wrong. Try again or email us directly at hola@draftstudio.mx.",
+    "errorServer": "Something went wrong. Try again or email us directly at hey@draftstudio.mx.",
     "btnSend": "Send message →",
     "btnSending": "Sending…",
     "btnSent": "Message sent ✓",
