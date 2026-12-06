@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getLocale, getMessages } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -81,9 +81,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Base provider so top-level routes (app/page.tsx, app/contact/page.tsx, etc.)
   // can use next-intl hooks without their own layout wrapper.
   const messages = await getMessages();
+  // Server-rendered lang so crawlers (Google, Bing) see the page language.
+  const locale   = await getLocale();
 
   return (
-    <html suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang={locale === "en" ? "en" : "es-MX"} suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         {/* Performance: preconnect to Sanity CDN */}
         <link rel="preconnect" href="https://cdn.sanity.io" />

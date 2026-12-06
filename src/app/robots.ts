@@ -11,6 +11,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: "https://draftstudio.mx/sitemap.xml",
-    host:    "https://draftstudio.mx",
   };
 }
