@@ -111,6 +111,7 @@ export default function ContactPage() {
       company: (form.elements.namedItem("company") as HTMLInputElement).value,
       need:    selected?.value ?? "",
       project: (form.elements.namedItem("project") as HTMLTextAreaElement).value,
+      locale,
     };
     const newErrors = validate(data);
     if (Object.keys(newErrors).length > 0) { setErrors(newErrors); return; }

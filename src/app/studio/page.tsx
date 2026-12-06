@@ -147,7 +147,7 @@ export default function StudioPage() {
             {t("eyebrow")}
           </div>
           <h1 className="studio-h1" style={{ fontWeight: 600, fontSize: "clamp(64px,13vw,140px)", lineHeight: 0.88, letterSpacing: "-0.05em" }}>
-            Studio
+            {t("h1")}
           </h1>
           <p className="studio-subline" style={{ marginTop: "clamp(30px,5vh,52px)", maxWidth: "20ch", fontWeight: 500, fontSize: "clamp(24px,3.4vw,46px)", lineHeight: 1.12, letterSpacing: "-0.025em", textWrap: "balance" }}>
             {t("subline").split(t("sublineMexico"))[0]}

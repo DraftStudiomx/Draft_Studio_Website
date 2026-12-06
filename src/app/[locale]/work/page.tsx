@@ -111,7 +111,7 @@ export default function WorkPage() {
           </div>
 
           <h1 className="work-page-h1" style={{ fontWeight: 600, fontSize: "clamp(64px,12vw,120px)", lineHeight: 0.9, letterSpacing: "-0.05em" }}>
-            Work
+            {locale === "en" ? "Work" : "Proyectos"}
           </h1>
 
           <div style={{

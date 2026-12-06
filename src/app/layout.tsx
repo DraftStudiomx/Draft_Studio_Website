@@ -21,14 +21,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Draft Studio — Precision Web Studio",
+    default: "Draft Studio · Estudio de diseño y desarrollo web en León, México",
     template: "%s — Draft Studio",
   },
   description:
-    "Precision web design & development for established brands and companies ready for world-class results. Based in Mexico, working globally.",
+    "Estudio digital en León, Gto. Sitios web, e-commerce y automatización con IA hechos a medida para equipos en México, USA y el mundo.",
   keywords: [
     "web design", "web development", "diseño web", "desarrollo web",
-    "branding", "SEO", "Next.js", "Mexico", "Draft Studio",
+    "branding", "SEO", "Next.js", "automatización con IA", "AI automation",
+    "León", "Guanajuato", "México", "Draft Studio",
   ],
   authors:  [{ name: "Draft Studio", url: "https://draftstudio.mx" }],
   creator:  "Draft Studio",
@@ -39,14 +40,14 @@ export const metadata: Metadata = {
     alternateLocale: "en_US",
     url:             "https://draftstudio.mx",
     siteName:        "Draft Studio",
-    title:           "Draft Studio — Precision Web Studio",
-    description:     "Precision web design & development for established brands. Based in Mexico, working globally.",
+    title:           "Draft Studio · Estudio de diseño y desarrollo web",
+    description:     "Sitios web, e-commerce y automatización con IA hechos a medida. León, México · USA · Mundo.",
     images: [{ url: "https://draftstudio.mx/opengraph-image", width: 1200, height: 630, alt: "Draft Studio" }],
   },
   twitter: {
     card:        "summary_large_image",
-    title:       "Draft Studio — Precision Web Studio",
-    description: "Precision web design & development for established brands. Based in Mexico, working globally.",
+    title:       "Draft Studio · Estudio de diseño y desarrollo web",
+    description: "Sitios web, e-commerce y automatización con IA hechos a medida. León, México · USA · Mundo.",
     images:      ["https://draftstudio.mx/opengraph-image"],
   },
   robots: {

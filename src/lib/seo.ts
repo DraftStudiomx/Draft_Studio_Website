@@ -36,56 +36,56 @@ interface PageCopy {
 export const PAGE_META: Record<PageKey, PageCopy> = {
   home: {
     es: {
-      title:       "Draft Studio — Precision Web Studio",
-      description: "Diseño y desarrollo web de precisión para marcas y empresas listas para resultados de clase mundial. Basados en México, trabajamos globalmente.",
+      title:       "Draft Studio · Estudio de diseño y desarrollo web en León, México",
+      description: "Estudio digital en León, Gto. Sitios web, e-commerce y automatización con IA hechos a medida para equipos en México, USA y el mundo.",
     },
     en: {
-      title:       "Draft Studio — Precision Web Studio",
-      description: "Precision web design & development for established brands and companies ready for world-class results. Based in Mexico, working globally.",
+      title:       "Draft Studio · Custom Web Design & Development Studio in Mexico",
+      description: "Digital studio based in León, Mexico. Custom websites, e-commerce and AI automation for teams in the US, Mexico and worldwide. Built to work.",
     },
     path: "",
   },
   work: {
     es: {
-      title:       "Proyectos",
-      description: "Proyectos seleccionados de Draft Studio — diseño y desarrollo web de precisión para marcas listas para resultados de clase mundial.",
+      title:       "Proyectos de diseño y desarrollo web",
+      description: "Casos reales de Draft Studio: sitios web diseñados y desarrollados a medida, con el rendimiento medido al entregar.",
     },
     en: {
-      title:       "Work",
-      description: "Selected projects by Draft Studio — precision web design and development for brands ready for world-class results.",
+      title:       "Web Design & Development Projects",
+      description: "Real projects by Draft Studio: custom-designed and developed websites, with performance measured at launch.",
     },
     path: "/work",
   },
   studio: {
     es: {
-      title:       "Estudio",
-      description: "Un estudio web de precisión basado en México, construyendo para marcas que van en serio. Conoce quiénes somos, nuestros valores y cómo trabajamos.",
+      title:       "Estudio digital en León, Guanajuato",
+      description: "Draft Studio es un estudio digital con base en León, Guanajuato. Construimos sitios y productos digitales medibles para clientes en México y el mundo.",
     },
     en: {
-      title:       "Studio",
-      description: "A precision web studio based in Mexico, building for brands that mean business. Learn who we are, our values, and how we work.",
+      title:       "Digital Studio based in León, Mexico",
+      description: "Draft Studio is a digital studio based in León, Mexico. We build measurable websites and digital products for clients in the US, Mexico and worldwide.",
     },
     path: "/studio",
   },
   services: {
     es: {
-      title:       "Servicios",
-      description: "Diseño web, desarrollo, SEO, branding, automatización con IA y mantenimiento. Lo que hace Draft Studio — y cómo lo hace.",
+      title:       "Diseño web, desarrollo, SEO y automatización con IA",
+      description: "Diseño web, desarrollo con Next.js, e-commerce, SEO técnico, branding y automatización con IA. Alcance claro y tiempos reales, desde León para todo México.",
     },
     en: {
-      title:       "Services",
-      description: "Web design, development, SEO, branding, AI automation and maintenance. What Draft Studio does — and how we do it.",
+      title:       "Custom Web Design, Development, SEO & AI Automation",
+      description: "Web design, Next.js development, e-commerce, technical SEO, branding and AI automation. Clear scope, real timelines, US-friendly time zone.",
     },
     path: "/services",
   },
   contact: {
     es: {
-      title:       "Contacto",
-      description: "Inicia un proyecto con Draft Studio. Cuéntanos tus objetivos — respondemos en menos de 24 horas.",
+      title:       "Contacto · Cotiza tu proyecto web",
+      description: "Cuéntanos tu proyecto: sitio web, e-commerce o automatización con IA. Respondemos en menos de 24 horas. Atención con cita previa en León, Gto.",
     },
     en: {
-      title:       "Contact",
-      description: "Start a project with Draft Studio. Tell us about your goals — we'll get back within 24 hours.",
+      title:       "Contact · Start your web project",
+      description: "Tell us about your project: website, e-commerce or AI automation. We reply within 24 hours, Central Time (same as Texas and Chicago).",
     },
     path: "/contact",
   },
@@ -114,7 +114,8 @@ export function buildPageMeta(page: PageKey, locale: string) {
   const canonical = isEn ? enUrl : esUrl;
 
   return {
-    title:       copy.title,
+    // Home title already starts with the brand: skip the "%s — Draft Studio" template.
+    title:       page === "home" ? { absolute: copy.title } : copy.title,
     description: copy.description,
     alternates: {
       canonical,
@@ -153,15 +154,22 @@ export function organizationSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type":           ["Organization", "LocalBusiness"],
+        "@type":           ["Organization", "ProfessionalService"],
         "@id":             `${BASE_URL}/#organization`,
         name:              "Draft Studio",
         url:               BASE_URL,
+        slogan:            "No es una página web. Es LA página web.",
+        foundingDate:      "2024",
+        founder: {
+          "@type": "Person",
+          name:    "Sergio Eduardo López Lázaro",
+          jobTitle:"Fundador",
+        },
         logo: {
           "@type": "ImageObject",
-          url:     `${BASE_URL}/favicon-96x96.png`,
-          width:   96,
-          height:  96,
+          url:     `${BASE_URL}/favicon-512x512.png`,
+          width:   512,
+          height:  512,
         },
         image:     `${BASE_URL}/opengraph-image`,
         email:     SEO.email,
@@ -172,11 +180,35 @@ export function organizationSchema() {
           addressRegion:    SEO.addressRegion,
           addressCountry:   SEO.addressCountry,
         },
-        description: "Precision web design & development studio based in Mexico.",
+        areaServed: [
+          { "@type": "City",    name: "León, Guanajuato" },
+          { "@type": "Country", name: "México" },
+          { "@type": "Country", name: "United States" },
+          "Worldwide",
+        ],
+        knowsAbout: [
+          "Diseño web", "Desarrollo web", "Next.js", "E-commerce",
+          "SEO técnico", "Automatización con IA", "Branding digital",
+        ],
+        description: "Estudio digital con base en León, Guanajuato. Sitios web, e-commerce y automatización con IA hechos a medida para México, USA y el mundo.",
+        openingHoursSpecification: [{
+          "@type":    "OpeningHoursSpecification",
+          dayOfWeek:  ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens:      "09:00",
+          closes:     "18:00",
+        }],
+        contactPoint: [{
+          "@type":            "ContactPoint",
+          contactType:        "sales",
+          email:              SEO.email,
+          telephone:          SEO.telephone,
+          availableLanguage:  ["es", "en"],
+          areaServed:         ["MX", "US"],
+        }],
         sameAs: SOCIAL_LINKS
           .filter((s) => s.label !== "WhatsApp")
           .map((s) => s.href),
-        priceRange:     "$$",
+        priceRange: "$$",
       },
       {
         "@type":     "WebSite",

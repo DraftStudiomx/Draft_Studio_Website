@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/studio/", "/_next/"],
+        // /_next/ is NOT blocked: Google needs its CSS/JS to render pages.
+        disallow: ["/api/", "/cms"],
       },
     ],
     sitemap: "https://draftstudio.mx/sitemap.xml",

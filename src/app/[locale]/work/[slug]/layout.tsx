@@ -15,8 +15,8 @@ const FALLBACK: Record<string, {
 }> = {
   "estudios-nacionales": {
     title:  "Estudios Nacionales",
-    descEs: "Sitio web completo para un estudio de fotografía premium en México — diseño editorial, velocidad y visibilidad optimizadas.",
-    descEn: "Full website for a premium photography studio based in Mexico — editorial design, optimised speed and visibility.",
+    descEs: "Sitio web completo para un estudio de fotografía en México — diseño editorial, velocidad y visibilidad optimizadas.",
+    descEn: "Full website for a photography studio based in Mexico — editorial design, optimised speed and visibility.",
     year:   "2025",
   },
   "contavlic": {
@@ -67,11 +67,13 @@ export async function generateMetadata({
 
   const { esUrl, enUrl } = pageUrls(`/work/${slug}`);
   const canonical        = isEn ? enUrl : esUrl;
-  const fullTitle        = `${title} — Case Study`;
+  const fullTitle        = isEn
+    ? `${title} — Case Study · Draft Studio`
+    : `${title} — Caso de estudio · Draft Studio`;
   const ogImage          = FALLBACK[slug]?.ogImage ?? SEO.defaultOgImage;
 
   return {
-    title:       fullTitle,
+    title:       { absolute: fullTitle },
     description,
     alternates: {
       canonical,
