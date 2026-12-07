@@ -15,7 +15,6 @@ export const SEO = {
   telephone:      "+52 442 485 0730",
   addressCountry: "MX",
   addressRegion:  "Guanajuato",
-  addressLocality:"León",
 };
 
 /** Cal.com booking links — 30-min discovery call, per language. */
@@ -184,7 +183,6 @@ export function organizationSchema() {
         telephone: SEO.telephone,
         address: {
           "@type":          "PostalAddress",
-          addressLocality:  SEO.addressLocality,
           addressRegion:    SEO.addressRegion,
           addressCountry:   SEO.addressCountry,
         },
@@ -195,7 +193,9 @@ export function organizationSchema() {
         ],
         knowsAbout: [
           "Diseño web", "Desarrollo web", "Next.js", "E-commerce",
-          "SEO técnico", "Automatización con IA", "Branding digital",
+          "SEO técnico", "Visibilidad en buscadores de IA", "Automatización con IA",
+          "n8n", "Auditoría web", "Consultoría web", "Branding digital",
+          "Mantenimiento web", "Nearshore web development",
         ],
         description: "Estudio digital en México. Sitios web, e-commerce y automatización con IA hechos a medida para México, USA y el mundo.",
         openingHoursSpecification: [{
