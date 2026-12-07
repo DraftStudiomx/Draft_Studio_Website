@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { client } from "@/sanity/lib/client";
-import { projectSlugsQuery } from "@/sanity/lib/queries";
+import { postSlugsQuery, projectSlugsQuery } from "@/sanity/lib/queries";
 
 const BASE = "https://draftstudio.mx";
 
@@ -30,6 +30,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const slugs = Array.from(new Set([...sanitySlugs, ...HARDCODED_CASE_SLUGS]));
 
+  let posts: { slug: string; publishedAt: string; updatedAt?: string }[] = [];
+  try {
+    posts = (await client.fetch<typeof posts>(postSlugsQuery)) ?? [];
+  } catch {
+    /* Sanity unavailable: blog index still listed */
+  }
+
   const now = new Date();
 
   return [
@@ -51,6 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized("/studio",   "monthly", 0.8,  now),
     ...localized("/contact",  "yearly",  0.7,  now),
     ...localized("/faq",      "monthly", 0.7,  now),
+    ...localized("/blog",     "weekly",  0.8,  now),
+    ...posts.map((p) => localized(`/blog/${p.slug}`, "monthly", 0.7, new Date(p.updatedAt ?? p.publishedAt))).flat(),
     ...slugs.flatMap((slug) => localized(`/work/${slug}`, "monthly", 0.8, now)),
   ];
 }

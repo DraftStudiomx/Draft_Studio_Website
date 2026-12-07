@@ -80,6 +80,7 @@ export default function Footer() {
             <Link href="/studio"   className="footer__link">{nav("studio")}</Link>
             <Link href="/contact"  className="footer__link">{nav("contact")}</Link>
             <Link href="/faq" className="footer__link">{locale === "en" ? "FAQ" : "Preguntas frecuentes"}</Link>
+            <Link href="/blog" className="footer__link">Blog</Link>
           </nav>
         </div>
 
