@@ -165,7 +165,7 @@ export function organizationSchema() {
         name:              "Draft Studio",
         url:               BASE_URL,
         slogan:            "No es una página web. Es LA página web.",
-        foundingDate:      "2024",
+        foundingDate:      "2023",
         founder: {
           "@type": "Person",
           name:    "Sergio Eduardo López Lázaro",
