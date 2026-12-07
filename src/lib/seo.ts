@@ -30,6 +30,13 @@ export const SOCIAL_LINKS = [
   { label: "WhatsApp",  href: "https://wa.me/524424850730" },
 ] as const;
 
+/** Third-party listings — not shown in the UI; used in JSON-LD sameAs and llms.txt
+ *  so Google and AI assistants tie these profiles to the same entity. */
+export const PROFILE_LINKS = [
+  { label: "Clutch",                  href: "https://clutch.co/profile/draft-studio" },
+  { label: "Google Business Profile", href: "https://share.google/bDfb9htcsuGcpCLQ8" },
+] as const;
+
 // ─── Per-page copy ───────────────────────────────────────────────────────────
 
 type PageKey = "home" | "work" | "studio" | "services" | "contact";
@@ -212,9 +219,10 @@ export function organizationSchema() {
           availableLanguage:  ["es", "en"],
           areaServed:         ["MX", "US"],
         }],
-        sameAs: SOCIAL_LINKS
-          .filter((s) => s.label !== "WhatsApp")
-          .map((s) => s.href),
+        sameAs: [
+          ...SOCIAL_LINKS.filter((s) => s.label !== "WhatsApp").map((s) => s.href),
+          ...PROFILE_LINKS.map((s) => s.href),
+        ],
         priceRange: "$$",
       },
       {

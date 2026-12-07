@@ -1,6 +1,6 @@
 import { client } from "@/sanity/lib/client";
 import { postsQuery } from "@/sanity/lib/queries";
-import { BOOKING_URL, SEO, SOCIAL_LINKS } from "@/lib/seo";
+import { BOOKING_URL, PROFILE_LINKS, SEO, SOCIAL_LINKS } from "@/lib/seo";
 
 /*
   /llms.txt — plain-language summary of Draft Studio for AI assistants
@@ -93,6 +93,7 @@ ${blogEs.join("\n") || "- Aún no hay artículos."}
 - [About the studio](${B}/en/studio)
 - [Contact](${B}/en/contact)
 - Profiles: ${SOCIAL_LINKS.filter((s) => s.label !== "WhatsApp").map((s) => s.href).join(" · ")}
+- Listings: ${PROFILE_LINKS.map((s) => `${s.label} ${s.href}`).join(" · ")}
 `;
 
   return new Response(body, {
