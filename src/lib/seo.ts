@@ -336,20 +336,24 @@ export function buildLandingMeta(landing: Landing, locale: string) {
   const copy = isEn ? landing.en.meta : landing.es.meta;
   const { esUrl, enUrl } = pageUrls(landing.path);
   const canonical = isEn ? enUrl : esUrl;
+  // Single-language pages declare only their own language.
+  const languages = landing.only
+    ? { [landing.only]: canonical }
+    : { es: esUrl, en: enUrl, "x-default": esUrl };
   return {
     // Absolute: nested layouts (e.g. /services) don't pass the root title template down.
     title:       { absolute: `${copy.title} — ${SEO.siteName}` },
     description: copy.description,
     alternates: {
       canonical,
-      languages: { es: esUrl, en: enUrl, "x-default": esUrl },
+      languages,
     },
     openGraph: {
       title:           copy.title,
       description:     copy.description,
       url:             canonical,
       locale:          isEn ? "en_US" : "es_MX",
-      alternateLocale: isEn ? "es_MX" : "en_US",
+      ...(landing.only ? {} : { alternateLocale: isEn ? "es_MX" : "en_US" }),
       images: [{ url: SEO.defaultOgImage, width: 1200, height: 630, alt: `${copy.title} — Draft Studio` }],
     },
     twitter: { title: copy.title, description: copy.description, images: [SEO.defaultOgImage] },

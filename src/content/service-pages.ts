@@ -7,7 +7,7 @@ import type { Landing } from "@/components/landing/types";
    ───────────────────────────────────────────────────────────────────────── */
 
 /* Real projects, reused across service pages */
-const WORK = {
+export const WORK = {
   estudios: {
     es: { name: "Estudios Nacionales", year: "2025", slug: "estudios-nacionales", desc: "Primer sitio web de un estudio de fotografía de moda en México." },
     en: { name: "Estudios Nacionales", year: "2025", slug: "estudios-nacionales", desc: "First website for a fashion photography studio in Mexico." },

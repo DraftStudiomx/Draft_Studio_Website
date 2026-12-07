@@ -1,12 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { SOCIAL_LINKS } from "@/lib/seo";
 
 export default function Footer() {
   const t        = useTranslations("footer");
   const nav      = useTranslations("nav");
+  const locale   = useLocale();
   const pathname = usePathname();
   const router   = useRouter();
 
@@ -73,6 +74,9 @@ export default function Footer() {
             <Link href="/work"     className="footer__link">{nav("work")}</Link>
             <Link href="/services" className="footer__link">{nav("services")}</Link>
             <Link href="/ai-automation" className="footer__link">{nav("ai")}</Link>
+            {locale === "en"
+              ? <Link href="/nearshore" className="footer__link">Nearshore</Link>
+              : <Link href="/diseno-web-mexico" className="footer__link">Diseño web México</Link>}
             <Link href="/studio"   className="footer__link">{nav("studio")}</Link>
             <Link href="/contact"  className="footer__link">{nav("contact")}</Link>
           </nav>

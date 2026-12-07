@@ -48,6 +48,8 @@ export interface Landing {
   /** Path without locale prefix, e.g. "/ai-automation". */
   path: string;
   serviceType: string;
+  /** Set for single-language pages: only this locale is canonical (no hreflang pair). */
+  only?: "es" | "en";
   es: LandingCopy;
   en: LandingCopy;
 }

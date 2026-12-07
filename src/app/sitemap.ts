@@ -44,6 +44,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized("/ai-automation/clinics", "monthly", 0.8, now),
     ...localized("/ai-automation/whatsapp", "monthly", 0.8, now),
     ...localized("/ai-automation/social-content", "monthly", 0.8, now),
+    // Single-language market pages (no hreflang pair).
+    { url: `${BASE}/diseno-web-mexico`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/en/nearshore`,      lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...localized("/work",     "weekly",  0.9,  now),
     ...localized("/studio",   "monthly", 0.8,  now),
     ...localized("/contact",  "yearly",  0.7,  now),

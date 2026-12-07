@@ -65,6 +65,7 @@ const FAQ: Record<"es" | "en", { label: string; count: string; title: string; it
       {
         q: "Do you work with US clients?",
         a: "Yes. We work with clients in the US, Mexico and other countries, in English or Spanish, on Central Time (same as Texas and Chicago). The whole process can run over video calls.",
+        link: { label: "Nearshore web development", href: "/nearshore" },
       },
       {
         q: "Will I be able to edit my site myself?",
