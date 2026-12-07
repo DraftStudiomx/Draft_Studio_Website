@@ -25,7 +25,7 @@ export const BOOKING_URL = {
 /** Official social profiles — single source for footer, contact page and JSON-LD. */
 export const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/draftstudiomx" },
-  { label: "Facebook",  href: "https://www.facebook.com/profile.php?id=61590311957516" },
+  { label: "Facebook",  href: "https://www.facebook.com/draftstudiomx" },
   { label: "WhatsApp",  href: "https://wa.me/524424850730" },
 ] as const;
 
