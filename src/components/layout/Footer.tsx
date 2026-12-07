@@ -72,6 +72,7 @@ export default function Footer() {
           <nav className="footer__nav">
             <Link href="/work"     className="footer__link">{nav("work")}</Link>
             <Link href="/services" className="footer__link">{nav("services")}</Link>
+            <Link href="/ai-automation" className="footer__link">{nav("ai")}</Link>
             <Link href="/studio"   className="footer__link">{nav("studio")}</Link>
             <Link href="/contact"  className="footer__link">{nav("contact")}</Link>
           </nav>

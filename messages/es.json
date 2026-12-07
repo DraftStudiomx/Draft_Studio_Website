@@ -3,6 +3,7 @@
     "work": "Proyectos",
     "studio": "Studio",
     "services": "Servicios",
+    "ai": "IA",
     "contact": "Contacto",
     "cta": "Iniciar proyecto →"
   },
@@ -36,7 +37,7 @@
     "viewAllWork": "Ver proyectos"
   },
   "cta": {
-    "label": "/ 06  Hagamos Web",
+    "label": "/ 07  Hagamos Web",
     "sub": "Cuéntanos lo que tienes en mente. Sin plantillas, sin sorpresas.",
     "call": "Agendar llamada de 30 min →",
     "btn": "Iniciar proyecto →"
@@ -113,7 +114,7 @@
     "eyebrow": "/ Servicios — Lo que hacemos",
     "h1": "Servicios",
     "whatWeDo": "Lo que hacemos — y por qué lo hacemos bien.",
-    "disciplines": "06 servicios",
+    "disciplines": "07 servicios",
     "deliverables": "Incluye",
     "ctaLabel": "/ 07  Hagamos Web",
     "ctaHeadline": "¿Listo para construir algo que valga la pena?",
@@ -132,7 +133,9 @@
     "svc05name": "IA & Automatización",
     "svc05desc": "Lo que hoy te quita tiempo y dinero, mañana puede correr solo. Integramos inteligencia artificial y automatizaciones para que tu equipo se enfoque en lo que sí importa.",
     "svc06name": "Mantenimiento & Soporte",
-    "svc06desc": "Lanzar es solo el inicio. Nos quedamos contigo para mantener tu sitio rápido, seguro y funcionando — sin que tengas que preocuparte por nada."
+    "svc06desc": "Lanzar es solo el inicio. Nos quedamos contigo para mantener tu sitio rápido, seguro y funcionando — sin que tengas que preocuparte por nada.",
+    "svc07name": "Auditoría & Consultoría",
+    "svc07desc": "¿Ya tienes sitio pero no te encuentran o no te escriben? Lo revisamos a fondo y te entregamos un plan claro con prioridades: qué arreglar primero y si conviene optimizar o reconstruir."
   },
   "footer": {
     "tagline": "Precision web studio",

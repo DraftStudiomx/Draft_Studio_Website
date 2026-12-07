@@ -10,6 +10,7 @@ const navLinks = [
   { labelKey: "work",     href: "/work" },
   { labelKey: "studio",   href: "/studio" },
   { labelKey: "services", href: "/services" },
+  { labelKey: "ai",       href: "/ai-automation" },
   { labelKey: "contact",  href: "/contact" },
 ] as const;
 

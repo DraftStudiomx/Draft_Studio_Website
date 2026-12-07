@@ -3,6 +3,7 @@
     "work": "Work",
     "studio": "Studio",
     "services": "Services",
+    "ai": "AI",
     "contact": "Contact",
     "cta": "Start a project →"
   },
@@ -33,7 +34,7 @@
     "viewAllWork": "View our work"
   },
   "cta": {
-    "label": "/ 06  Let's build",
+    "label": "/ 07  Let's build",
     "sub": "Let's talk about your project. No commitments, no templates.",
     "call": "Book a 30-min call →",
     "btn": "Start a project →"
@@ -113,7 +114,7 @@
     "eyebrow": "/ Services — What we do",
     "h1": "Services",
     "whatWeDo": "What we do — and how we do it.",
-    "disciplines": "06 disciplines",
+    "disciplines": "07 disciplines",
     "deliverables": "Deliverables",
     "ctaLabel": "/ 07  Let's build",
     "ctaHeadline": "Ready to build something remarkable?",
@@ -132,7 +133,9 @@
     "svc05name": "AI & Automation",
     "svc05desc": "Intelligent systems that do the busywork — so your team can focus on what matters.",
     "svc06name": "Maintenance & Support",
-    "svc06desc": "We stay on after launch. Your site, always sharp."
+    "svc06desc": "We stay on after launch. Your site, always sharp.",
+    "svc07name": "Audit & Consulting",
+    "svc07desc": "Already have a site that nobody finds or contacts? We review it in depth and hand you a clear, prioritized plan: what to fix first and whether to optimize or rebuild."
   },
   "footer": {
     "tagline": "Precision web studio",

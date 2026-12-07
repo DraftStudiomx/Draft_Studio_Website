@@ -3,6 +3,8 @@
  * Shared across all page layouts for consistent metadata generation.
  */
 
+import type { Landing } from "@/components/landing/types";
+
 const BASE_URL = "https://draftstudio.mx";
 
 export const SEO = {
@@ -257,6 +259,7 @@ export function serviceSchema(locale: string) {
         { name: "Branding",           desc: "Visual identity systems for ambitious brands." },
         { name: "AI Automation",      desc: "Workflows and integrations powered by AI." },
         { name: "Maintenance",        desc: "Ongoing support, updates, and performance monitoring." },
+        { name: "Website Audit & Consulting", desc: "Audit of existing websites: SEO, speed, UX, messaging and conversion, with a prioritized plan." },
       ]
     : [
         { name: "Diseño Web",         desc: "Diseño pixel-perfect y fiel a la marca para la web." },
@@ -265,6 +268,7 @@ export function serviceSchema(locale: string) {
         { name: "Branding",           desc: "Sistemas de identidad visual para marcas ambiciosas." },
         { name: "Automatización IA",  desc: "Flujos de trabajo e integraciones impulsados por IA." },
         { name: "Mantenimiento",      desc: "Soporte continuo, actualizaciones y monitoreo de rendimiento." },
+        { name: "Auditoría y Consultoría Web", desc: "Auditoría de sitios existentes: SEO, velocidad, UX, mensaje y conversión, con un plan priorizado." },
       ];
 
   return {
@@ -319,6 +323,77 @@ export function caseStudySchema(opts: {
         { name: workLabel, url: workPage },
         { name: title,     url: base },
       ]),
+    ],
+  };
+}
+
+// ─── Landing pages (AI hub, AI services, service pages) ─────────────────────
+
+
+/** Metadata for a content-driven landing page (both languages exist). */
+export function buildLandingMeta(landing: Landing, locale: string) {
+  const isEn = locale === "en";
+  const copy = isEn ? landing.en.meta : landing.es.meta;
+  const { esUrl, enUrl } = pageUrls(landing.path);
+  const canonical = isEn ? enUrl : esUrl;
+  return {
+    // Absolute: nested layouts (e.g. /services) don't pass the root title template down.
+    title:       { absolute: `${copy.title} — ${SEO.siteName}` },
+    description: copy.description,
+    alternates: {
+      canonical,
+      languages: { es: esUrl, en: enUrl, "x-default": esUrl },
+    },
+    openGraph: {
+      title:           copy.title,
+      description:     copy.description,
+      url:             canonical,
+      locale:          isEn ? "en_US" : "es_MX",
+      alternateLocale: isEn ? "es_MX" : "en_US",
+      images: [{ url: SEO.defaultOgImage, width: 1200, height: 630, alt: `${copy.title} — Draft Studio` }],
+    },
+    twitter: { title: copy.title, description: copy.description, images: [SEO.defaultOgImage] },
+  };
+}
+
+/** Service + BreadcrumbList + FAQPage for a landing page. */
+export function landingSchema(landing: Landing, locale: string) {
+  const isEn = locale === "en";
+  const c = isEn ? landing.en : landing.es;
+  const root = isEn ? `${BASE_URL}/en` : BASE_URL;
+  const url = `${root}${landing.path}`;
+  const crumbs = [
+    { name: isEn ? "Home" : "Inicio", url: root },
+    ...(c.breadcrumb.parent ? [{ name: c.breadcrumb.parent.name, url: `${root}${c.breadcrumb.parent.path}` }] : []),
+    { name: c.breadcrumb.name, url },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type":       "Service",
+        "@id":         `${url}#service`,
+        name:          c.h1,
+        serviceType:   landing.serviceType,
+        description:   c.meta.description,
+        url,
+        inLanguage:    isEn ? "en" : "es-MX",
+        provider:      { "@id": `${BASE_URL}/#organization` },
+        areaServed:    [{ "@type": "Country", name: "Mexico" }, { "@type": "Country", name: "United States" }],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((cr, i) => ({ "@type": "ListItem", position: i + 1, name: cr.name, item: cr.url })),
+      },
+      {
+        "@type":    "FAQPage",
+        "@id":      `${url}#faq`,
+        mainEntity: c.faq.map((f) => ({
+          "@type": "Question",
+          name:    f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
     ],
   };
 }

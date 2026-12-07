@@ -14,9 +14,10 @@ const CHIPS: Record<string, string[]> = {
   "04": ["Logo Design", "Color System", "Typography", "Brand Guidelines", "Brand Strategy", "Iconography", "Motion Identity"],
   "05": ["AI Integration", "Workflow Automation", "Smart Chatbots", "API Connections", "OpenAI", "n8n", "Zapier"],
   "06": ["Hosting", "Updates", "Monitoring", "Performance", "Security", "Backups", "Analytics", "A/B Testing"],
+  "07": ["SEO Audit", "Core Web Vitals", "UX/UI Review", "CRO", "Local SEO", "Keyword Research", "Roadmap", "Consulting"],
 };
 
-const NOS = ["01", "02", "03", "04", "05", "06"];
+const NOS = ["01", "02", "03", "04", "05", "06", "07"];
 
 export default function ServicesPage() {
   const t           = useTranslations("services");
@@ -122,7 +123,7 @@ export default function ServicesPage() {
           {services.map((svc, i) => (
             <Link
               key={svc.no}
-              href="/contact"
+              href={svc.no === "05" ? "/ai-automation" : svc.no === "07" ? "/services/website-audit" : "/contact"}
               data-reveal
               aria-label={`${svc.name} — ${t("ctaBtn")}`}
               className="svc-row"

@@ -80,7 +80,7 @@ export default function Hero() {
 
         {/* Base meta row */}
         <div className="hero__base" id="hero-base">
-          <span>Est. 2026</span>
+          <span>Est. 2023</span>
           <span className="mid">{t("baseMid")}</span>
           <span className="end">
             {t("baseScroll")}
