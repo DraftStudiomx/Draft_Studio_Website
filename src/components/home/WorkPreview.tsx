@@ -17,24 +17,25 @@ interface Project {
   year: string;
   sizeHome: "lg" | "sm";
   coverImage?: { asset: { _ref: string } };
+  heroImage?: { asset: { _ref: string } };
 }
 
 const homeProjectsQuery = groq`
   *[_type == "project" && featured == true] | order(order asc) [0...3] {
-    _id, title, "slug": slug.current, tags, year, sizeHome, coverImage
+    _id, title, "slug": slug.current, tags, year, sizeHome, coverImage, heroImage
   }
 `;
 
 const FALLBACK: Record<string, Project[]> = {
   en: [
     { _id: "1", slug: "estudios-nacionales", title: "Estudios Nacionales", tags: "Web Design · Development", year: "2025", sizeHome: "lg" },
-    { _id: "2", slug: "contavlic",           title: "Contavlic",           tags: "Web Design · Development", year: "2025", sizeHome: "sm" },
-    { _id: "3", slug: "next-project",        title: "Next project",        tags: "Brand · Web",              year: "2025", sizeHome: "sm" },
+    { _id: "2", slug: "cl4n",                title: "CL4N",                tags: "Web Design · Development", year: "2026", sizeHome: "sm" },
+    { _id: "3", slug: "contavlic",           title: "Contavlic",           tags: "Web Design · Development", year: "2025", sizeHome: "sm" },
   ],
   es: [
     { _id: "1", slug: "estudios-nacionales", title: "Estudios Nacionales", tags: "Diseño Web · Desarrollo", year: "2025", sizeHome: "lg" },
-    { _id: "2", slug: "contavlic",           title: "Contavlic",           tags: "Diseño Web · Desarrollo", year: "2025", sizeHome: "sm" },
-    { _id: "3", slug: "next-project",        title: "Siguiente proyecto",  tags: "Marca · Web",             year: "2025", sizeHome: "sm" },
+    { _id: "2", slug: "cl4n",                title: "CL4N",                tags: "Diseño Web · Desarrollo", year: "2026", sizeHome: "sm" },
+    { _id: "3", slug: "contavlic",           title: "Contavlic",           tags: "Diseño Web · Desarrollo", year: "2025", sizeHome: "sm" },
   ],
 };
 
@@ -43,7 +44,9 @@ function WorkCard({
   cardRef,
   placeholderTitle,
   placeholderSub,
+  base,
 }: {
+  base: string;
   project: Project;
   cardRef: (el: HTMLAnchorElement | null) => void;
   placeholderTitle: string;
@@ -54,7 +57,7 @@ function WorkCard({
 
   return (
     <Link
-      href={isPlaceholder ? "/work" : `/work/${project.slug}`}
+      href={isPlaceholder ? `${base}/work` : `${base}/work/${project.slug}`}
       ref={cardRef}
       className="work-card"
       style={{
@@ -72,9 +75,9 @@ function WorkCard({
           aspectRatio: isLg ? "4/4.6" : "16/9.6",
         }}
       >
-        {project.coverImage?.asset ? (
+        {(isLg ? project.coverImage : project.heroImage ?? project.coverImage)?.asset ? (
           <Image
-            src={urlFor(project.coverImage).width(1600).quality(95).url()}
+            src={urlFor((isLg ? project.coverImage : project.heroImage ?? project.coverImage)!).width(1600).quality(95).url()}
             alt={project.title}
             fill
             style={{ objectFit: "cover" }}
@@ -294,6 +297,7 @@ export default function WorkPreview() {
             cardRef={(el) => { if (el) cardRefs.current[i] = el; }}
             placeholderTitle={t("nextPlaceholderTitle")}
             placeholderSub={t("nextPlaceholderSub")}
+            base={locale === "en" ? "/en" : ""}
           />
         ))}
       </div>
@@ -314,7 +318,7 @@ export default function WorkPreview() {
       {/* Footer link */}
       <div style={{ display: "flex", justifyContent: "center", marginTop: "clamp(48px,7vh,80px)" }}>
         <Link
-          href="/work"
+          href={locale === "en" ? "/en/work" : "/work"}
           className="work__all"
           style={{
             fontFamily: "var(--font-mono)", fontSize: "13px", letterSpacing: ".06em",

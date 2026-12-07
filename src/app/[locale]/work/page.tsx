@@ -39,22 +39,34 @@ const FALLBACK: Project[] = [
     tags: "Web Design · Development",
     year: "2025",
     description: {
-      es: "Sitio web completo para un estudio de fotografía premium en México.",
-      en: "Full website for a premium photography studio based in Mexico.",
+      es: "Primer sitio web de un estudio de fotografía de moda en México.",
+      en: "First website for a fashion photography studio in Mexico.",
     },
     sizeWork: "xl",
   },
   {
     _id: "2",
+    slug: "cl4n",
+    title: "CL4N",
+    tags: "Web Design · Development",
+    year: "2026",
+    description: {
+      es: "Sitio web con CMS para una casa productora audiovisual.",
+      en: "Website with CMS for a film and photo production house.",
+    },
+    sizeWork: "tall",
+  },
+  {
+    _id: "3",
     slug: "contavlic",
     title: "Contavlic",
     tags: "Web Design · Development",
     year: "2025",
     description: {
-      es: "Sitio web completo para un despacho jurídico y contable.",
-      en: "Full website for a legal and accounting firm.",
+      es: "Primer sitio web de un despacho jurídico y contable.",
+      en: "First website for a legal and accounting firm.",
     },
-    sizeWork: "wide",
+    sizeWork: "tall",
   },
 ];
 
@@ -134,7 +146,7 @@ export default function WorkPage() {
           {projects.map((p, idx) => (
             <Link
               key={p._id}
-              href={`/work/${p.slug}`}
+              href={`${locale === "en" ? "/en" : ""}/work/${p.slug}`}
               data-reveal
               style={{
                 display: "inline-block", width: "100%",

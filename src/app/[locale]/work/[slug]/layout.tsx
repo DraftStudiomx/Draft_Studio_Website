@@ -19,10 +19,16 @@ const FALLBACK: Record<string, {
     descEn: "Full website for a photography studio based in Mexico — editorial design, optimised speed and visibility.",
     year:   "2025",
   },
+  "cl4n": {
+    title:  "CL4N",
+    descEs: "Sitio web con CMS para una casa productora audiovisual en México: diseño a la medida de su marca y proyectos destacados al frente.",
+    descEn: "Website with CMS for a film and photo production house in Mexico: a design built from their brand, with featured work up front.",
+    year:   "2026",
+  },
   "contavlic": {
     title:  "Contavlic",
-    descEs: "Rediseño web para un despacho jurídico y contable — jerarquía de confianza, LCP sub-1s y páginas orientadas al cliente.",
-    descEn: "Web redesign for a legal and accounting firm — trust hierarchy, sub-1s LCP, and client-outcome-driven service pages.",
+    descEs: "Primer sitio web de un despacho jurídico y contable en México: diseño elegante, servicios claros y CMS.",
+    descEn: "First website for a legal and accounting firm in Mexico: elegant design, clear services and a CMS.",
     year:   "2025",
   },
 };

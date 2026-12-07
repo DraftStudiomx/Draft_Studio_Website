@@ -5,7 +5,7 @@ import { projectSlugsQuery } from "@/sanity/lib/queries";
 const BASE = "https://draftstudio.mx";
 
 // Case studies that are served from hardcoded data until they move to Sanity.
-const HARDCODED_CASE_SLUGS = ["estudios-nacionales", "contavlic"];
+const HARDCODED_CASE_SLUGS = ["estudios-nacionales", "cl4n", "contavlic"];
 
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 

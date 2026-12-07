@@ -34,6 +34,9 @@ export const projectBySlugQuery = groq`
     "challenge": challenge,
     "approach": approach,
     "solutionCaption": solutionCaption,
+    "solutionText": solutionText,
+    "deliverables": deliverables,
+    order,
     "nextProject": nextProject-> {
       title,
       "slug": slug.current

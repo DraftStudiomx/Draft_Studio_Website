@@ -123,6 +123,17 @@ export const projectSchema = defineType({
         }),
       ],
     }),
+    bilingualText("solutionText", "Solution — What we built", 4),
+    defineField({
+      name: "deliverables",
+      title: "Solution — Deliverables",
+      type: "object",
+      description: "Short list shown under the solution text, e.g. Diseño UI · Desarrollo · CMS",
+      fields: [
+        defineField({ name: "es", title: "Español", type: "array", of: [{ type: "string" }] }),
+        defineField({ name: "en", title: "English", type: "array", of: [{ type: "string" }] }),
+      ],
+    }),
     bilingualString("solutionCaption", "Solution Caption"),
 
     // ─── Images (shared across languages) ───────────────────────

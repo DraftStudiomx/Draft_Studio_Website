@@ -37,8 +37,8 @@ const FALLBACK: Project[] = [
     tags: "Web Design · Development",
     year: "2025",
     description: {
-      es: "Sitio web completo para un estudio de fotografía premium en México.",
-      en: "Full website for a premium photography studio based in Mexico.",
+      es: "Primer sitio web de un estudio de fotografía de moda en México.",
+      en: "First website for a fashion photography studio in Mexico.",
     },
     sizeWork: "xl",
   },

@@ -21,6 +21,8 @@ interface CaseStudy {
   challenge: string;
   approach: string[];
   solutionCaption: string;
+  solutionText?: string;
+  deliverables?: string[];
   heroImage?: { asset: { _ref: string } };
   solutionImage?: { asset: { _ref: string } };
   nextSlug: string;
@@ -145,9 +147,28 @@ export default function CaseStudyClient({ cs }: { cs: CaseStudy }) {
 
           {/* 03 Solution */}
           <section data-reveal style={{ padding: "clamp(46px,7vh,76px) 0", borderTop: "1px solid var(--ds-rule)" }}>
-            <div style={{ display: "flex", alignItems: "baseline", gap: "clamp(24px,5vw,80px)", marginBottom: "clamp(26px,4vh,40px)" }}>
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: ".1em", color: "var(--ds-graph-300)" }}>03</span>
-              <h2 style={{ fontWeight: 600, fontSize: "clamp(26px,3vw,40px)", letterSpacing: "-0.03em", lineHeight: 1 }}>{t("solution")}</h2>
+            <div className="cs-grid-sec" style={{ display: "grid", gridTemplateColumns: "minmax(0,.34fr) minmax(0,.66fr)", gap: "clamp(24px,5vw,80px)", marginBottom: "clamp(32px,5vh,52px)" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: ".1em", color: "var(--ds-graph-300)" }}>03</span>
+                <h2 style={{ fontWeight: 600, fontSize: "clamp(26px,3vw,40px)", letterSpacing: "-0.03em", lineHeight: 1 }}>{t("solution")}</h2>
+              </div>
+              {(cs.solutionText || (cs.deliverables && cs.deliverables.length > 0)) && (
+                <div style={{ maxWidth: "60ch", display: "flex", flexDirection: "column", gap: "clamp(20px,3vh,30px)" }}>
+                  {cs.solutionText && (
+                    <p style={{ fontSize: "clamp(17px,1.35vw,21px)", lineHeight: 1.62, color: "var(--ds-ink-700)" }}>{cs.solutionText}</p>
+                  )}
+                  {cs.deliverables && cs.deliverables.length > 0 && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                      <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ds-graph-300)" }}>{t("deliverables")}</span>
+                      <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                        {cs.deliverables.map((d) => (
+                          <li key={d} style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: ".04em", color: "var(--ds-ink)", border: "1px solid var(--ds-rule)", padding: "7px 12px" }}>{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             <div style={{ aspectRatio: "16 / 8.4", background: "radial-gradient(120% 130% at 30% 20%, #1b1b22 0%, #0E0E12 60%)", position: "relative", overflow: "hidden" }}>
               {cs.solutionImage?.asset ? (
@@ -166,7 +187,7 @@ export default function CaseStudyClient({ cs }: { cs: CaseStudy }) {
 
         {/* Next project */}
         <div style={{ margin: "clamp(70px,11vh,128px) var(--gutter) 0", borderTop: "1px solid var(--ds-rule)" }}>
-          <Link href={`/work/${cs.nextSlug}`} className="cs-next-link" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "clamp(20px,4vw,56px)", padding: "clamp(40px,7vh,72px) 0 clamp(80px,11vh,120px)", textDecoration: "none", color: "inherit" }}>
+          <Link href={`${workHref}/${cs.nextSlug}`} className="cs-next-link" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "clamp(20px,4vw,56px)", padding: "clamp(40px,7vh,72px) 0 clamp(80px,11vh,120px)", textDecoration: "none", color: "inherit" }}>
             <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ds-graphite)" }}>
               {t("nextProject")}
             </span>

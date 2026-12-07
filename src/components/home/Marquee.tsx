@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 
 const clients = [
   { type: "word", text: "Estudios Nacionales" },
+  { type: "word", text: "CL4N" },
   { type: "word", text: "Contavlic" },
 ];
 
