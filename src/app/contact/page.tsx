@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
 import Footer from "@/components/layout/Footer";
-import { SOCIAL_LINKS } from "@/lib/seo";
+import { BOOKING_URL, SOCIAL_LINKS } from "@/lib/seo";
 
 type Locale = "es" | "en";
 
@@ -159,12 +159,13 @@ export default function ContactPage() {
               {[
                 { k: t("infoEmail"),    v: "hey@draftstudio.mx",   href: "mailto:hey@draftstudio.mx" },
                 { k: t("infoPhone"),    v: "+52 442 485 0730",      href: "tel:+524424850730" },
+                { k: t("infoCall"),     v: t("callValue"),          href: locale === "en" ? BOOKING_URL.en : BOOKING_URL.es },
                 { k: t("infoLocation"), v: t("locationValue"),      href: null },
               ].map((item) => (
                 <div key={item.k} style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
                   <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ds-graph-300)" }}>{item.k}</span>
                   {item.href ? (
-                    <a href={item.href} className="c-info-link" style={{ fontSize: "clamp(17px,1.4vw,20px)", letterSpacing: "-0.01em", color: "var(--ds-ink)", textDecoration: "none", width: "fit-content", position: "relative" }}>{item.v}</a>
+                    <a href={item.href} {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="c-info-link" style={{ fontSize: "clamp(17px,1.4vw,20px)", letterSpacing: "-0.01em", color: "var(--ds-ink)", textDecoration: "none", width: "fit-content", position: "relative" }}>{item.v}</a>
                   ) : (
                     <span style={{ fontSize: "clamp(17px,1.4vw,20px)", letterSpacing: "-0.01em", color: "var(--ds-ink)" }}>{item.v}</span>
                   )}

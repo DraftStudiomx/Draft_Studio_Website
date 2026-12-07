@@ -35,6 +35,7 @@
   "cta": {
     "label": "/ 06  Let's build",
     "sub": "Let's talk about your project. No commitments, no templates.",
+    "call": "Book a 30-min call →",
     "btn": "Start a project →"
   },
   "philosophy": {
@@ -63,6 +64,8 @@
     "sub": "Tell us about your project. We'll get back to you within 24 hours.",
     "infoEmail": "Email",
     "infoPhone": "Phone",
+    "infoCall": "Book a call",
+    "callValue": "30-min video call →",
     "infoLocation": "Location",
     "locationValue": "Mexico · Working globally",
     "fieldName": "Name",

@@ -38,6 +38,7 @@
   "cta": {
     "label": "/ 06  Hagamos Web",
     "sub": "Cuéntanos lo que tienes en mente. Sin plantillas, sin sorpresas.",
+    "call": "Agendar llamada de 30 min →",
     "btn": "Iniciar proyecto →"
   },
   "process": {
@@ -63,6 +64,8 @@
     "sub": "Cuéntanos qué estás construyendo. Respondemos en menos de 24 horas.",
     "infoEmail": "Correo",
     "infoPhone": "Teléfono",
+    "infoCall": "Llamada",
+    "callValue": "Agenda 30 min por videollamada →",
     "infoLocation": "Ubicación",
     "locationValue": "México · Entrega global",
     "fieldName": "Nombre",

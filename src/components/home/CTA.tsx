@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { BOOKING_URL } from "@/lib/seo";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -129,11 +130,13 @@ export default function CTA() {
           </Link>
 
           <a
-            href="mailto:hey@draftstudio.mx"
+            href={locale === "en" ? BOOKING_URL.en : BOOKING_URL.es}
+            target="_blank"
+            rel="noopener noreferrer"
             className="cta__mail"
             style={{ fontFamily: "var(--font-mono)", fontSize: "13px", letterSpacing: ".03em", color: "var(--ds-paper)", textDecoration: "none", position: "relative", padding: "6px 2px" }}
           >
-            hey@draftstudio.mx
+            {t("call")}
           </a>
         </div>
 

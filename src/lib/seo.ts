@@ -16,6 +16,12 @@ export const SEO = {
   addressLocality:"León",
 };
 
+/** Cal.com booking links — 30-min discovery call, per language. */
+export const BOOKING_URL = {
+  es: "https://cal.com/draftstudiomx/diagnostico",
+  en: "https://cal.com/draftstudiomx/discovery",
+} as const;
+
 /** Official social profiles — single source for footer, contact page and JSON-LD. */
 export const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/draftstudiomx" },
