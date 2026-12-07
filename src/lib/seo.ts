@@ -36,12 +36,12 @@ interface PageCopy {
 export const PAGE_META: Record<PageKey, PageCopy> = {
   home: {
     es: {
-      title:       "Draft Studio · Estudio de diseño y desarrollo web en León, México",
-      description: "Estudio digital en León, Gto. Sitios web, e-commerce y automatización con IA hechos a medida para equipos en México, USA y el mundo.",
+      title:       "Draft Studio · Sitios web a medida y automatización con IA en México",
+      description: "Estudio digital en México. Diseñamos y desarrollamos sitios web, e-commerce y automatizaciones con IA a medida para equipos en México, USA y el mundo.",
     },
     en: {
-      title:       "Draft Studio · Custom Web Design & Development Studio in Mexico",
-      description: "Digital studio based in León, Mexico. Custom websites, e-commerce and AI automation for teams in the US, Mexico and worldwide. Built to work.",
+      title:       "Draft Studio \u00b7 Custom Websites & AI Automation Studio in Mexico",
+      description: "Digital studio based in Mexico. Custom websites, e-commerce and AI automation for teams in the US, Mexico and worldwide. Built to work.",
     },
     path: "",
   },
@@ -58,19 +58,19 @@ export const PAGE_META: Record<PageKey, PageCopy> = {
   },
   studio: {
     es: {
-      title:       "Estudio digital en León, Guanajuato",
-      description: "Draft Studio es un estudio digital con base en León, Guanajuato. Construimos sitios y productos digitales medibles para clientes en México y el mundo.",
+      title:       "Estudio digital de diseño web e IA en México",
+      description: "Draft Studio es un estudio digital en México. Construimos sitios web, e-commerce y automatizaciones con IA medibles para clientes en todo México, USA y el mundo.",
     },
     en: {
-      title:       "Digital Studio based in León, Mexico",
-      description: "Draft Studio is a digital studio based in León, Mexico. We build measurable websites and digital products for clients in the US, Mexico and worldwide.",
+      title:       "Web & AI Digital Studio based in Mexico",
+      description: "Draft Studio is a digital studio based in Mexico. We build measurable websites, e-commerce and AI automations for clients in the US, Mexico and worldwide.",
     },
     path: "/studio",
   },
   services: {
     es: {
       title:       "Diseño web, desarrollo, SEO y automatización con IA",
-      description: "Diseño web, desarrollo con Next.js, e-commerce, SEO técnico, branding y automatización con IA. Alcance claro y tiempos reales, desde León para todo México.",
+      description: "Diseño web, desarrollo con Next.js, e-commerce, SEO técnico, branding y automatización con IA. Alcance claro y tiempos reales, para todo México y USA.",
     },
     en: {
       title:       "Custom Web Design, Development, SEO & AI Automation",
@@ -81,7 +81,7 @@ export const PAGE_META: Record<PageKey, PageCopy> = {
   contact: {
     es: {
       title:       "Contacto · Cotiza tu proyecto web",
-      description: "Cuéntanos tu proyecto: sitio web, e-commerce o automatización con IA. Respondemos en menos de 24 horas. Atención con cita previa en León, Gto.",
+      description: "Cuéntanos tu proyecto: sitio web, e-commerce o automatización con IA. Respondemos en menos de 24 horas. Atención con cita previa, en persona o por videollamada.",
     },
     en: {
       title:       "Contact · Start your web project",
@@ -181,7 +181,6 @@ export function organizationSchema() {
           addressCountry:   SEO.addressCountry,
         },
         areaServed: [
-          { "@type": "City",    name: "León, Guanajuato" },
           { "@type": "Country", name: "México" },
           { "@type": "Country", name: "United States" },
           "Worldwide",
@@ -190,7 +189,7 @@ export function organizationSchema() {
           "Diseño web", "Desarrollo web", "Next.js", "E-commerce",
           "SEO técnico", "Automatización con IA", "Branding digital",
         ],
-        description: "Estudio digital con base en León, Guanajuato. Sitios web, e-commerce y automatización con IA hechos a medida para México, USA y el mundo.",
+        description: "Estudio digital en México. Sitios web, e-commerce y automatización con IA hechos a medida para México, USA y el mundo.",
         openingHoursSpecification: [{
           "@type":    "OpeningHoursSpecification",
           dayOfWeek:  ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

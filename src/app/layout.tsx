@@ -21,15 +21,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Draft Studio · Estudio de diseño y desarrollo web en León, México",
+    default: "Draft Studio · Sitios web a medida y automatización con IA en México",
     template: "%s — Draft Studio",
   },
   description:
-    "Estudio digital en León, Gto. Sitios web, e-commerce y automatización con IA hechos a medida para equipos en México, USA y el mundo.",
+    "Estudio digital en México. Diseñamos y desarrollamos sitios web, e-commerce y automatizaciones con IA a medida para equipos en México, USA y el mundo.",
   keywords: [
     "web design", "web development", "diseño web", "desarrollo web",
     "branding", "SEO", "Next.js", "automatización con IA", "AI automation",
-    "León", "Guanajuato", "México", "Draft Studio",
+    "México", "Draft Studio",
   ],
   authors:  [{ name: "Draft Studio", url: "https://draftstudio.mx" }],
   creator:  "Draft Studio",
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     url:             "https://draftstudio.mx",
     siteName:        "Draft Studio",
     title:           "Draft Studio · Estudio de diseño y desarrollo web",
-    description:     "Sitios web, e-commerce y automatización con IA hechos a medida. León, México · USA · Mundo.",
+    description:     "Sitios web, e-commerce y automatización con IA hechos a medida. México · USA · Mundo.",
     images: [{ url: "https://draftstudio.mx/opengraph-image", width: 1200, height: 630, alt: "Draft Studio" }],
   },
   twitter: {
     card:        "summary_large_image",
     title:       "Draft Studio · Estudio de diseño y desarrollo web",
-    description: "Sitios web, e-commerce y automatización con IA hechos a medida. León, México · USA · Mundo.",
+    description: "Sitios web, e-commerce y automatización con IA hechos a medida. México · USA · Mundo.",
     images:      ["https://draftstudio.mx/opengraph-image"],
   },
   robots: {

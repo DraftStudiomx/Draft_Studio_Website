@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
           p2:      `If it's urgent, message us on <a href="${WHATSAPP}" style="color:${COBALTO};text-decoration:none;">WhatsApp</a>. Meanwhile, see our work at <a href="https://draftstudio.mx/en/work" style="color:${COBALTO};text-decoration:none;">draftstudio.mx/work</a>.`,
           yours:   "Your message",
           svc:     "Service",
-          footer:  "Draft Studio · Digital studio · León, Mexico<br/>Not a website. It's THE website.",
+          footer:  "Draft Studio · Digital studio · Mexico · Global<br/>Not a website. It's THE website.",
         }
       : {
           subject: "Recibimos tu mensaje — Draft Studio",
@@ -157,7 +157,7 @@ export async function POST(req: NextRequest) {
           p2:      `Si es urgente, escríbenos por <a href="${WHATSAPP}" style="color:${COBALTO};text-decoration:none;">WhatsApp</a>. Mientras, puedes ver proyectos en <a href="https://draftstudio.mx/work" style="color:${COBALTO};text-decoration:none;">draftstudio.mx/work</a>.`,
           yours:   "Tu mensaje",
           svc:     "Servicio",
-          footer:  "Draft Studio · Estudio digital · León, Gto.<br/>No es una página web. Es LA página web.",
+          footer:  "Draft Studio · Estudio digital · México · Global<br/>No es una página web. Es LA página web.",
         };
 
     const confirm = await resend.emails.send({
