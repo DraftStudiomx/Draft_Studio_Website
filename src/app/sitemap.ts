@@ -50,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized("/work",     "weekly",  0.9,  now),
     ...localized("/studio",   "monthly", 0.8,  now),
     ...localized("/contact",  "yearly",  0.7,  now),
+    ...localized("/faq",      "monthly", 0.7,  now),
     ...slugs.flatMap((slug) => localized(`/work/${slug}`, "monthly", 0.8, now)),
   ];
 }

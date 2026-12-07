@@ -79,6 +79,7 @@ export default function Footer() {
               : <Link href="/diseno-web-mexico" className="footer__link">Diseño web México</Link>}
             <Link href="/studio"   className="footer__link">{nav("studio")}</Link>
             <Link href="/contact"  className="footer__link">{nav("contact")}</Link>
+            <Link href="/faq" className="footer__link">{locale === "en" ? "FAQ" : "Preguntas frecuentes"}</Link>
           </nav>
         </div>
 
