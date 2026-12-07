@@ -31,6 +31,8 @@ export interface LandingCopy {
   itemsTitle: string;
   items: LandingItem[];
   case?: LandingCase;
+  /** Real projects: `slug` links to /work/[slug]; `url` links to the client's own site (no case page). */
+  related?: { title: string; items: { name: string; year: string; desc: string; slug?: string; url?: string }[] };
   stepsTitle?: string;
   steps?: { title: string; desc: string }[];
   chipsTitle?: string;

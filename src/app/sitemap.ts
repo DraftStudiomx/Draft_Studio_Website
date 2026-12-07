@@ -35,6 +35,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...localized("",          "monthly", 1.0,  now),
     ...localized("/services", "monthly", 0.9,  now),
+    ...localized("/services/web-design", "monthly", 0.8, now),
+    ...localized("/services/web-development", "monthly", 0.8, now),
+    ...localized("/services/ecommerce", "monthly", 0.8, now),
+    ...localized("/services/seo", "monthly", 0.8, now),
     ...localized("/services/website-audit", "monthly", 0.8, now),
     ...localized("/ai-automation", "monthly", 0.9, now),
     ...localized("/ai-automation/clinics", "monthly", 0.8, now),

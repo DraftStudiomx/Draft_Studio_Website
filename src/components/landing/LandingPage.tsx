@@ -129,6 +129,29 @@ export default function LandingPage({ landing, locale }: { landing: Landing; loc
           </section>
         )}
 
+        {/* ── Related work ───────────────────────────────────────── */}
+        {c.related && (
+          <section aria-label={c.related.title} style={{ padding: "0 var(--gutter) clamp(72px,11vh,130px)" }}>
+            <SectionTitle>{c.related.title}</SectionTitle>
+            {c.related.items.map((p, i) => {
+              const style: React.CSSProperties = { display: "block", borderTop: "1px solid var(--ds-rule)", borderBottom: i === c.related!.items.length - 1 ? "1px solid var(--ds-rule)" : "none", color: "inherit", textDecoration: "none" };
+              const inner = (
+                <div className="lp-row-grid">
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "13px", letterSpacing: ".06em", color: "var(--ds-graphite)", paddingTop: ".45em" }}>{p.year}</span>
+                  <h3 style={{ fontWeight: 600, fontSize: "clamp(24px,2.6vw,38px)", letterSpacing: "-0.035em", lineHeight: 1.02 }}>{p.name}</h3>
+                  <p style={{ fontSize: "clamp(16px,1.2vw,18px)", lineHeight: 1.55, color: "var(--ds-ink-700)", maxWidth: "46ch", paddingTop: "4px" }}>{p.desc}</p>
+                  <span className="lp-arrow" aria-hidden="true">{p.url ? "↗" : "→"}</span>
+                </div>
+              );
+              return p.url ? (
+                <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="lp-row is-link" data-reveal style={style}>{inner}</a>
+              ) : (
+                <Link key={p.name} href={`${prefix}/work/${p.slug}`} className="lp-row is-link" data-reveal style={style}>{inner}</Link>
+              );
+            })}
+          </section>
+        )}
+
         {/* ── Steps ──────────────────────────────────────────────── */}
         {c.steps && c.stepsTitle && (
           <section aria-label={c.stepsTitle} style={{ padding: "0 var(--gutter) clamp(72px,11vh,130px)" }}>

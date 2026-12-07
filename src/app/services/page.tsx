@@ -19,6 +19,15 @@ const CHIPS: Record<string, string[]> = {
 
 const NOS = ["01", "02", "03", "04", "05", "06", "07"];
 
+/* Rows with their own page; the rest go to contact. */
+const SVC_HREF: Record<string, string> = {
+  "01": "/services/web-design",
+  "02": "/services/web-development",
+  "03": "/services/seo",
+  "05": "/ai-automation",
+  "07": "/services/website-audit",
+};
+
 export default function ServicesPage() {
   const t           = useTranslations("services");
   const magneticRef = useRef<HTMLSpanElement>(null);
@@ -123,7 +132,7 @@ export default function ServicesPage() {
           {services.map((svc, i) => (
             <Link
               key={svc.no}
-              href={svc.no === "05" ? "/ai-automation" : svc.no === "07" ? "/services/website-audit" : "/contact"}
+              href={SVC_HREF[svc.no] ?? "/contact"}
               data-reveal
               aria-label={`${svc.name} — ${t("ctaBtn")}`}
               className="svc-row"
